@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROI Calculator - Premium Lead Generation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="hero__text">
+        To get a better understanding of what your cost and return on investment (ROI) would be depending on
+        your industry, successful conversions, and budget,
+      </p>
+    </section>
+
+    <section class="layout">
+      <!-- Left Column: Inputs -->
+      <div class="inputs-column">
+        <div class="controls-grid">
+          <!-- Industry Select -->
+          <div class="field">
+            <h3 class="field__label">Your industry</h3>
+            <p class="field__hint">Choose your industry, or pick Average if you can't find it.</p>
+            <div class="select-wrapper">
+              <select id="industry" class="select"></select>
+              <div class="select-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Average Deal Size -->
+          <div class="field">
+            <h3 class="field__label">Average Deal Size, $</h3>
+            <p class="field__hint">Choose the average size of your deals.</p>
+            <div class="slider-container">
+              <input id="dealSize" class="range" type="range" min="1" max="100" step="1" value="10">
+              <div class="slider-value" id="dealSizeValue">10</div>
+            </div>
+          </div>
+
+          <!-- Number of Prospects -->
+          <div class="field">
+            <h3 class="field__label" id="prospectsLabel">Number of B2B prospects</h3>
+            <p class="field__hint">Choose the number of prospects you want to engage each month.</p>
+            <div class="slider-container">
+              <input id="prospects" class="range" type="range" min="1" max="200" step="1" value="10">
+              <div class="slider-value" id="prospectsValue">10</div>
+            </div>
+          </div>
+
+          <!-- Close Ratio -->
+          <div class="field">
+            <h3 class="field__label">Close Ratio (after appointment) %</h3>
+            <p class="field__hint">To calculate this number, divide the number of sales you made by the number of quotes
+              you sent.</p>
+            <div class="slider-container">
+              <input id="closeRate" class="range" type="range" min="1" max="100" step="1" value="10">
+              <div class="slider-value" id="closeRateValue">10</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Results -->
+      <aside class="results-column">
+        <div class="toggle-container">
+          <div class="toggle" role="tablist">
+            <button class="toggle__btn is-active" type="button" data-mode="B2B" role="tab" aria-selected="true"
+              id="btn-b2b">B2B</button>
+            <button class="toggle__btn" type="button" data-mode="B2C" role="tab" aria-selected="false"
+              id="btn-b2c">B2C</button>
+          </div>
+        </div>
+
+        <div class="results-header">
+          <h3 class="results-title" id="resultTitle">B2B lead generation that sees your business through</h3>
+        </div>
+
+        <div class="results-grid">
+          <!-- Main Revenue Card -->
+          <div class="card revenue-card">
+            <div class="revenue-content">
+              <span class="money" id="revenueYear">$0</span>
+              <span class="per">/ Year</span>
+            </div>
+          </div>
+
+          <!-- Sub Stat Cards -->
+          <div class="stats-row">
+            <div class="card stat-card">
+              <div class="stat-value" id="appointmentsYear">0</div>
+              <p class="stat-label">Approx. number of appointments booked / month</p>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-value" id="roiPercent">0%</div>
+              <p class="stat-label">Return on marketing</p>
+            </div>
+          </div>
+
+          <p class="fineprint">
+            Each model offers flexible pricing to fit your lead generation needs and stay within the limits of your
+            budget.
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+
+</html>
